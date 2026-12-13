@@ -1,0 +1,12 @@
+{
+  "questions_asked": [
+    "What specific specialization of 'Engineer' are you hiring for (e.g., Software, Civil, Mechanical, or Data)?",
+    "Are you targeting a specific city in Texas (e.g., Austin, Dallas) or the entire region/remote?",
+    "What seniority level (Junior, Mid, Senior) and work mode (Remote, Hybrid, On-site) do you prefer?"
+  ],
+  "answers_given": {
+    "What specific specialization of 'Engineer' are you hiring for (e.g., Software, Civil, Mechanical, or Data)?": "Software Engineer (Backend)",
+    "Are you targeting a specific city in Texas (e.g., Austin, Dallas) or the entire region/remote?": "Austin, TX",
+    "What seniority level (Junior, Mid, Senior) and work mode (Remote, Hybrid, On-site) do you prefer?": "Mid to Senior, Hybrid or Remote"
+  }
+}

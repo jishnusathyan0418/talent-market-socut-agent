@@ -1,0 +1,201 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "generated_at": "2026-12-13 15:44 UTC",
+  "summary": "The Bangalore market for Data Analyst shows 16 active deduplicated postings, led by employers including Flipkart, Swiggy, Razorpay. Demand centers on SQL (88%), Python (81%), Excel (44%), Tableau (38%), with 6% offering remote flexibility.",
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "Moderate demand (16 postings) with concentrated skill requirements.",
+  "insights": [
+    {
+      "dimension": "Demand & Volume",
+      "finding": "Analysed 16 unique postings (8 posted in the last 7 days); top hiring employers include Flipkart, Swiggy, Razorpay.",
+      "confidence": "Medium",
+      "posting_count": 16,
+      "evidence_posting_ids": [
+        "demo_1",
+        "demo_2",
+        "demo_3",
+        "demo_4",
+        "demo_5"
+      ]
+    },
+    {
+      "dimension": "Compensation",
+      "finding": "Median annual pay is INR 1,375,000 (middle 50%: 1,175,000–1,612,500), disclosed in 13/16 postings (81%).",
+      "confidence": "Medium",
+      "posting_count": 13,
+      "evidence_posting_ids": [
+        "demo_1",
+        "demo_2",
+        "demo_3",
+        "demo_4",
+        "demo_5"
+      ]
+    },
+    {
+      "dimension": "Skills",
+      "finding": "Most requested skills across postings: SQL (88%), Python (81%), Excel (44%), Tableau (38%).",
+      "confidence": "Medium",
+      "posting_count": 16,
+      "evidence_posting_ids": [
+        "demo_1",
+        "demo_2",
+        "demo_3",
+        "demo_4",
+        "demo_5"
+      ]
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Data Analyst",
+    "title_ab_variants": [
+      "Data Analyst",
+      "Senior Data Analyst",
+      "Data Analyst (SQL)"
+    ],
+    "salary_band": "INR 1,175,000 – 1,612,500/yr",
+    "top_skills_to_lead": [
+      "SQL",
+      "Python",
+      "Excel",
+      "Tableau",
+      "A/B Testing",
+      "Power BI"
+    ],
+    "publisher_channel_tips": "Lead with transparent salary in ad copy (boosts apply rate) and split budget across broad aggregators plus specialized tech/analytics job boards."
+  },
+  "demand_metrics": {
+    "total_postings": 16,
+    "recent_7d_count": 8,
+    "recent_30d_count": 16,
+    "remote_share_pct": 6.2,
+    "top_employers": [
+      {
+        "company": "Flipkart",
+        "count": 1
+      },
+      {
+        "company": "Swiggy",
+        "count": 1
+      },
+      {
+        "company": "Razorpay",
+        "count": 1
+      },
+      {
+        "company": "Meesho",
+        "count": 1
+      },
+      {
+        "company": "PhonePe",
+        "count": 1
+      },
+      {
+        "company": "CRED",
+        "count": 1
+      }
+    ]
+  },
+  "compensation_metrics": {
+    "target_currency": "INR",
+    "period": "annual",
+    "disclosed_count": 13,
+    "disclosed_share_pct": 81.2,
+    "min_salary": 1075000.0,
+    "p25_salary": 1175000.0,
+    "median_salary": 1375000.0,
+    "p75_salary": 1612500.0,
+    "max_salary": 2100000.0
+  },
+  "top_skills": [
+    {
+      "skill": "SQL",
+      "count": 14,
+      "share_pct": 87.5
+    },
+    {
+      "skill": "Python",
+      "count": 13,
+      "share_pct": 81.2
+    },
+    {
+      "skill": "Excel",
+      "count": 7,
+      "share_pct": 43.8
+    },
+    {
+      "skill": "Tableau",
+      "count": 6,
+      "share_pct": 37.5
+    },
+    {
+      "skill": "A/B Testing",
+      "count": 4,
+      "share_pct": 25.0
+    },
+    {
+      "skill": "Power BI",
+      "count": 4,
+      "share_pct": 25.0
+    },
+    {
+      "skill": "PostgreSQL",
+      "count": 4,
+      "share_pct": 25.0
+    },
+    {
+      "skill": "Statistics",
+      "count": 3,
+      "share_pct": 18.8
+    },
+    {
+      "skill": "BigQuery",
+      "count": 3,
+      "share_pct": 18.8
+    },
+    {
+      "skill": "Looker",
+      "count": 3,
+      "share_pct": 18.8
+    },
+    {
+      "skill": "ETL",
+      "count": 3,
+      "share_pct": 18.8
+    },
+    {
+      "skill": "Pandas",
+      "count": 2,
+      "share_pct": 12.5
+    },
+    {
+      "skill": "Apache Spark",
+      "count": 2,
+      "share_pct": 12.5
+    },
+    {
+      "skill": "Apache Airflow",
+      "count": 2,
+      "share_pct": 12.5
+    },
+    {
+      "skill": "Snowflake",
+      "count": 2,
+      "share_pct": 12.5
+    }
+  ],
+  "run_notes": {
+    "questions_asked": [],
+    "answers_given": {},
+    "postings_fetched_raw": 32,
+    "postings_analysed": 16,
+    "search_retries_used": 0,
+    "sources_used": [
+      "Adzuna (Demo)"
+    ],
+    "assumptions": [
+      "Salaries normalized to annual INR (hourly x2080, monthly x12)."
+    ],
+    "confidence_thresholds": "High: >=20 postings; Medium: 8-19 postings; Low: <8 postings (compensation insights capped at Medium if <5 postings disclose pay)."
+  }
+}
