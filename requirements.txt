@@ -1,0 +1,18 @@
+# Core Agentic Frameworks (Required by Assessment)
+langgraph>=0.3.20,<1.0.0
+langchain>=0.3.20,<1.0.0
+langchain-core>=0.3.40,<1.0.0
+langchain-google-genai>=2.1.0,<3.0.0
+
+# Data Validation & Settings
+pydantic>=2.10.0,<3.0.0
+python-dotenv>=1.0.1,<2.0.0
+
+# HTTP Client for Jobs APIs (Adzuna, Remotive, Arbeitnow, Himalayas)
+httpx>=0.28.0,<1.0.0
+
+# Minimal Web UI (Good-to-have deliverable)
+streamlit>=1.42.0,<2.0.0
+
+# Testing & Code Quality
+pytest>=8.3.0,<9.0.0
