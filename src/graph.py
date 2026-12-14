@@ -40,7 +40,7 @@ from src.analytics import (
     normalize_posting_salary,
 )
 from src.config import get_settings
-from src.llm import get_chat_model
+from src.llm import get_chat_model, get_structured_llm, get_tool_calling_llm
 from src.schemas import (
     BatchSkillExtraction,
     BriefSynthesis,
@@ -49,6 +49,7 @@ from src.schemas import (
     InsightItem,
     JobPosting,
     MarketBrief,
+    PostingSkillEntry,
     Recommendations,
     RunNotes,
     SearchPlan,
@@ -168,7 +169,7 @@ def intake_request(state: AgentState, store: BaseStore) -> dict[str, Any]:
         req = _heuristic_parse_request(raw_query, stored_currency)
     else:
         try:
-            llm = get_chat_model(temperature=0.0).with_structured_output(HiringRequest)
+            llm = get_structured_llm(HiringRequest, temperature=0.0)
             req = llm.invoke(
                 [
                     SystemMessage(
@@ -206,7 +207,7 @@ def assess_clarity(state: AgentState) -> dict[str, Any]:
         assessment = _heuristic_assess_clarity(req)
     else:
         try:
-            llm = get_chat_model(temperature=0.0).with_structured_output(ClarificationAssessment)
+            llm = get_structured_llm(ClarificationAssessment, temperature=0.0)
             assessment = llm.invoke(
                 [
                     SystemMessage(
@@ -296,7 +297,7 @@ def clarify_with_user(state: AgentState) -> dict[str, Any]:
             )
         else:
             try:
-                llm = get_chat_model(temperature=0.0).with_structured_output(HiringRequest)
+                llm = get_structured_llm(HiringRequest, temperature=0.0)
                 updated_req = llm.invoke(
                     [
                         SystemMessage(
@@ -335,10 +336,13 @@ def plan_search(state: AgentState) -> dict[str, Any]:
     settings = get_settings()
     req = state["request"]
     cc = _infer_country_code(req.location)
+    
+    print(f"[DEBUG] plan_search: LLM enabled={settings.has_llm_key}, offline={settings.offline_demo_mode}")
 
     if settings.offline_demo_mode or not settings.has_llm_key:
+        print("[DEBUG] Using offline/heuristic plan")
         plan = SearchPlan(
-            title_variants=[req.role, f"Senior {req.role}" if "senior" not in req.role.lower() else req.role.replace("Senior ", "")],
+            title_variants=[req.role, f"Senior {req.role}"],
             location=req.location,
             country_code=cc,
             date_range_days=30,
@@ -346,21 +350,23 @@ def plan_search(state: AgentState) -> dict[str, Any]:
             rationale="Primary title plus adjacent seniority/role variant for broader market coverage.",
         )
     else:
+        plan = None
         try:
-            llm = get_chat_model(temperature=0.1).with_structured_output(SearchPlan)
+            llm = get_structured_llm(SearchPlan, temperature=0.1)
             plan = llm.invoke(
                 [
-                    SystemMessage(
-                        content=(
-                            "Create a concise SearchPlan for a jobs API. Provide 2-3 realistic title_variants, "
-                            "the normalized location, 2-letter country_code (e.g. 'us', 'in', 'gb'), "
-                            "date_range_days (default 30), and target_postings (default 40)."
-                        )
-                    ),
+                    SystemMessage(content=(
+                        "Create a concise SearchPlan for a jobs API. Provide 2-3 realistic title_variants, "
+                        "the normalized location, 2-letter country_code (e.g. 'us', 'in', 'gb'), "
+                        "date_range_days (default 30), and target_postings (default 40)."
+                    )),
                     HumanMessage(content=req.model_dump_json()),
                 ]
             )
-        except Exception:  # noqa: BLE001
+            if plan is None:
+                raise ValueError("LLM returned None")
+        except Exception as e:
+            print(f"[WARNING] LLM plan_search failed: {e}, using fallback")
             plan = SearchPlan(
                 title_variants=[req.role],
                 location=req.location,
@@ -369,7 +375,6 @@ def plan_search(state: AgentState) -> dict[str, Any]:
                 target_postings=40,
                 rationale="Fallback search plan.",
             )
-
     return {
         "search_plan": plan,
         "run_events": [f"plan_search: variants={plan.title_variants}, location='{plan.location}'"],
@@ -417,15 +422,14 @@ def fetch_postings(state: AgentState) -> dict[str, Any]:
 
     if not settings.offline_demo_mode and settings.has_llm_key:
         try:
-            model_with_tools = get_chat_model(temperature=0.0).bind_tools(ALL_JOBS_TOOLS)
+            model_with_tools = get_tool_calling_llm(temperature=0.0).bind_tools(ALL_JOBS_TOOLS)
             ai_msg = model_with_tools.invoke(
                 [
                     SystemMessage(
                         content=(
-                            "You are a recruiting data scout. Call the available jobs tools to gather "
-                            "real postings for the SearchPlan. Always call `search_adzuna_jobs` for the "
-                            "primary title variant, and also call `search_remotive_jobs` or "
-                            "`search_arbeitnow_jobs` if remote/broad coverage helps."
+                            "You are a recruiting data scout. Call `search_adzuna_jobs` for the primary "
+                            "title variants and location in the SearchPlan. Only call `search_remotive_jobs` "
+                            "or `search_arbeitnow_jobs` if the role is remote or software/tech-focused."
                         )
                     ),
                     HumanMessage(content=plan.model_dump_json()),
@@ -437,6 +441,7 @@ def fetch_postings(state: AgentState) -> dict[str, Any]:
             error_notes.append(f"Tool-calling model fallback triggered: {exc}")
 
     # Ensure we always execute at least the planned searches even if offline or model skipped tools.
+        # Ensure we always execute at least the planned searches even if offline or model skipped tools.
     if not tool_invocations:
         for variant in plan.title_variants[:2]:
             tool_invocations.append(
@@ -451,9 +456,9 @@ def fetch_postings(state: AgentState) -> dict[str, Any]:
                     },
                 )
             )
+        # Only add Remotive in live mode (it has no demo dataset anyway)
         if not settings.offline_demo_mode:
             tool_invocations.append(("search_remotive_jobs", {"query": plan.title_variants[0], "limit": 20}))
-
     fetched_batch: list[JobPosting] = []
     for tool_name, tool_args in tool_invocations:
         tool_fn = TOOL_BY_NAME.get(tool_name)
@@ -473,7 +478,9 @@ def fetch_postings(state: AgentState) -> dict[str, Any]:
             error_notes.append(f"Error executing {tool_name}: {exc}")
 
     # If all live APIs failed or returned 0 due to missing Adzuna keys, try Arbeitnow as safety net.
+        # Safety net: only in live mode, and log loudly so user knows data may be incomplete
     if not fetched_batch and not settings.offline_demo_mode:
+        error_notes.append("WARNING: All job APIs returned 0 postings. Check ADZUNA keys in .env.")
         try:
             raw_json = search_arbeitnow_jobs.invoke({"query": plan.title_variants[0], "location": ""})
             payload = json.loads(raw_json)
@@ -547,7 +554,7 @@ def analyse_batch(state: BatchAnalysisState) -> dict[str, Any]:
     observations: list[str] = []
     if not settings.offline_demo_mode and settings.has_llm_key and batch:
         try:
-            llm = get_chat_model(temperature=0.0).with_structured_output(BatchSkillExtraction)
+            llm = get_structured_llm(BatchSkillExtraction, temperature=0.0)
             compact_items = [
                 {
                     "id": p["id"],
@@ -560,23 +567,26 @@ def analyse_batch(state: BatchAnalysisState) -> dict[str, Any]:
                 [
                     SystemMessage(
                         content=(
-                            "Extract technical, data, cloud, and domain skills mentioned in each job posting. "
-                            "Return posting_skills mapping each posting id to a list of concise skill names."
+                            "Extract technical, engineering, software, data, or domain skills mentioned in each job posting. "
+                            "Return entries mapping each posting_id to a list of concise skill names."
                         )
                     ),
                     HumanMessage(content=json.dumps(compact_items)),
                 ]
             )
-            for pid, skills in result.posting_skills.items():
-                merged = list(set(posting_skills.get(pid, []) + skills))
-                posting_skills[pid] = merged
+            for entry in result.entries:
+                merged = list(set(posting_skills.get(entry.posting_id, []) + entry.skills))
+                posting_skills[entry.posting_id] = merged
             observations = result.batch_observations
-        except Exception:  # noqa: BLE001
-            observations = [f"Batch {state['batch_index']}: used rule-based skill extraction fallback."]
+        except Exception as exc:  # noqa: BLE001
+            observations = [f"Batch {state['batch_index']}: rule-based fallback ({exc})."]
 
     return {
         "batch_results": [
-            BatchSkillExtraction(posting_skills=posting_skills, batch_observations=observations)
+            BatchSkillExtraction(
+                entries=[PostingSkillEntry(posting_id=pid, skills=sk) for pid, sk in posting_skills.items()],
+                batch_observations=observations,
+            )
         ]
     }
 
@@ -591,8 +601,8 @@ def merge_and_compute(state: AgentState) -> dict[str, Any]:
 
     merged_llm_skills: dict[str, list[str]] = {}
     for batch_res in state.get("batch_results") or []:
-        for pid, skills in batch_res.posting_skills.items():
-            merged_llm_skills.setdefault(pid, []).extend(skills)
+        for entry in batch_res.entries:
+            merged_llm_skills.setdefault(entry.posting_id, []).extend(entry.skills)
 
     demand = compute_demand_metrics(postings)
     comp = compute_compensation_metrics(postings, req.currency)
@@ -656,7 +666,7 @@ def write_brief(state: AgentState, store: BaseStore) -> dict[str, Any]:
 
     if not settings.offline_demo_mode and settings.has_llm_key:
         try:
-            llm = get_chat_model(temperature=0.2).with_structured_output(BriefSynthesis)
+            llm = get_structured_llm(BriefSynthesis, temperature=0.2)
             facts_payload = {
                 "request": req.model_dump(),
                 "demand_metrics": demand.model_dump(),

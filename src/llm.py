@@ -1,44 +1,69 @@
 """
-LangChain LLM factory with automatic retries and fallback model support.
-
-Senior Architect Note:
-    The assessment recommends:
-    "Retries or a fallback model when the LLM returns malformed output."
-    We implement both using LangChain's native `.with_retry()` and
-    `.with_fallbacks([fallback_llm])` on `ChatGoogleGenerativeAI`.
+LLM client configuration for the Talent Market Scout Agent.
+Handles model selection, fallbacks, and structured output.
 """
 
 from __future__ import annotations
 
-from functools import lru_cache
+from typing import Any
+
+from langchain_core.language_models import BaseChatModel
 from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_core.language_models.chat_models import BaseChatModel
 
 from src.config import get_settings
 
 
-@lru_cache(maxsize=4)
-def get_chat_model(temperature: float = 0.2) -> BaseChatModel:
+def get_chat_model(temperature: float = 0.0) -> BaseChatModel:
     """
-    Build the primary Gemini chat model wrapped with:
-    1. `.with_retry(stop_after_attempt=2)` for transient API errors.
-    2. `.with_fallbacks([fallback_llm])` for resilience if primary fails or
-       returns malformed structured output.
+    Return a working Gemini chat model with automatic fallback.
+    Tries multiple model names in order until one works.
     """
     settings = get_settings()
-    if not settings.has_llm_key:
-        raise RuntimeError(
-            "GOOGLE_API_KEY is missing. Add it to `.env` or enable OFFLINE_DEMO_MODE=true."
-        )
+    
+    # Model fallback chain (latest to most stable)
+    models_to_try = [
+        "gemini-2.0-flash-exp",  # Experimental but available
+        "gemini-1.5-flash",      # Stable, widely available
+        "gemini-1.5-flash-001",  # Specific version fallback
+    ]
+    
+    last_error = None
+    
+    for model_name in models_to_try:
+        try:
+            llm = ChatGoogleGenerativeAI(
+                model=model_name,
+                temperature=temperature,
+                google_api_key=settings.google_api_key,
+                convert_system_message_to_human=True,
+            )
+            # Test the model immediately
+            test_response = llm.invoke("Say 'ok'")
+            if test_response and test_response.content:
+                print(f"[LLM] Using model: {model_name}")
+                return llm
+        except Exception as e:
+            last_error = e
+            print(f"[LLM] {model_name} failed: {str(e)[:100]}")
+            continue
+    
+    # If we get here, all models failed
+    raise RuntimeError(
+        f"No working Gemini model found. Last error: {last_error}. "
+        "Check your GOOGLE_API_KEY and model access at https://aistudio.google.com/"
+    )
 
-    primary = ChatGoogleGenerativeAI(
-        model=settings.llm_model,
-        google_api_key=settings.google_api_key,
-        temperature=temperature,
-    )
-    fallback = ChatGoogleGenerativeAI(
-        model=settings.llm_fallback_model,
-        google_api_key=settings.google_api_key,
-        temperature=0.0,
-    )
-    return primary.with_retry(stop_after_attempt=2).with_fallbacks([fallback])
+
+def get_structured_llm(schema: Any, temperature: float = 0.0) -> Any:
+    """
+    Return a model configured for structured output with the given schema.
+    """
+    llm = get_chat_model(temperature=temperature)
+    return llm.with_structured_output(schema)
+
+
+def get_tool_calling_llm(temperature: float = 0.0) -> BaseChatModel:
+    """
+    Return a model configured for tool calling.
+    """
+    return get_chat_model(temperature=temperature)

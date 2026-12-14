@@ -47,8 +47,7 @@ class Settings:
     medium_confidence_min_postings: int = 8
 
     # --- Execution Mode ---
-    offline_demo_mode: bool = os.getenv("OFFLINE_DEMO_MODE", "false").lower() == "true"
-
+    offline_demo_mode: bool = False
     @property
     def has_llm_key(self) -> bool:
         """True if a real Google Gemini API key is configured."""
@@ -65,15 +64,12 @@ class Settings:
 
 
 def get_settings() -> Settings:
-    """Return a fresh Settings instance (helpful when tests patch os.environ)."""
-    return Settings(
-        google_api_key=os.getenv("GOOGLE_API_KEY", "").strip(),
-        llm_model=os.getenv("LLM_MODEL", "gemini-2.5-flash").strip(),
-        llm_fallback_model=os.getenv("LLM_FALLBACK_MODEL", "gemini-2.5-pro").strip(),
-        adzuna_app_id=os.getenv("ADZUNA_APP_ID", "").strip(),
-        adzuna_app_key=os.getenv("ADZUNA_APP_KEY", "").strip(),
-        adzuna_country=os.getenv("ADZUNA_COUNTRY", "us").strip().lower(),
-        min_postings_threshold=int(os.getenv("MIN_POSTINGS_THRESHOLD", "15")),
-        analysis_batch_size=int(os.getenv("ANALYSIS_BATCH_SIZE", "50")),
-        offline_demo_mode=os.getenv("OFFLINE_DEMO_MODE", "false").lower() == "true",
-    )
+    s = Settings()
+    if not s.has_llm_key and not s.offline_demo_mode:
+        import warnings
+        warnings.warn(
+            "GOOGLE_API_KEY not set. Agent will use STATIC DEMO DATA. "
+            "Add GOOGLE_API_KEY to .env for live results.",
+            stacklevel=2,
+        )
+    return s

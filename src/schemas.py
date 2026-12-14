@@ -129,15 +129,22 @@ class JobPosting(BaseModel):
     extracted_skills: list[str] = Field(default_factory=list)
 
 
+class PostingSkillEntry(BaseModel):
+    """Extracted skills for a single job posting ID (Gemini-safe structured schema)."""
+
+    posting_id: str
+    skills: list[str] = Field(default_factory=list)
+
+
 class BatchSkillExtraction(BaseModel):
     """
     Structured LLM output for a single batch of postings (Step 4).
-    Maps each posting ID to the technical/domain skills found in its description.
+    Uses a typed list of entries so every LLM provider's JSON Schema validator accepts it.
     """
 
-    posting_skills: dict[str, list[str]] = Field(
-        default_factory=dict,
-        description="Mapping of posting_id -> list of raw skill strings mentioned in that posting.",
+    entries: list[PostingSkillEntry] = Field(
+        default_factory=list,
+        description="List of {posting_id, skills} for every posting in the batch.",
     )
     batch_observations: list[str] = Field(
         default_factory=list,
