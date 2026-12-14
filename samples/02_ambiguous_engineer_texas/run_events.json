@@ -1,0 +1,9 @@
+[
+  "intake_request: parsed role='Engineer', location='Texas', currency='USD'",
+  "assess_clarity: is_clear=False (Role 'Engineer' is too broad.; Location 'Texas' is broad.)",
+  "clarify_with_user: resumed -> role='Engineer', location='Texas'",
+  "plan_search: variants=['Engineer'], location='Texas'",
+  "fetch_postings: fetched 42 new, total unique=34",
+  "merge_and_compute: postings=34, disclosed_pay=32, top_skills=11",
+  "write_brief: completed brief with outlook='Competitive'"
+]

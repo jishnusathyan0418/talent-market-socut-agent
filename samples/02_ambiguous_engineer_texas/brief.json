@@ -1,97 +1,97 @@
 {
-  "role": "Software Engineer (Backend)",
-  "location": "Mid to Senior, Hybrid or Remote",
-  "generated_at": "2026-12-13 15:44 UTC",
-  "summary": "The Mid to Senior, Hybrid or Remote market for Software Engineer (Backend) shows 16 active deduplicated postings, led by employers including Oracle, Dell Technologies, Indeed. Demand centers on Python (56%), Kubernetes (56%), AWS (56%), Docker (50%), with 25% offering remote flexibility.",
+  "role": "Engineer",
+  "location": "Texas",
+  "generated_at": "2026-12-14 15:34 UTC",
+  "summary": "The Texas market for Engineer shows 34 active deduplicated postings, led by employers including Momentum Power Corporation, IBM, On Time Hire. Demand centers on AI / GenAI (21%), JavaScript (9%), REST APIs (6%), LLMs (6%), with 35% offering remote flexibility.",
   "hiring_outlook": "Competitive",
-  "outlook_reason": "Moderate demand (16 postings) with concentrated skill requirements.",
+  "outlook_reason": "34 active postings across multiple employers indicate strong competition for talent.",
   "insights": [
     {
       "dimension": "Demand & Volume",
-      "finding": "Analysed 16 unique postings (11 posted in the last 7 days); top hiring employers include Oracle, Dell Technologies, Indeed.",
-      "confidence": "Medium",
-      "posting_count": 16,
+      "finding": "Analysed 34 unique postings (21 posted in the last 7 days); top hiring employers include Momentum Power Corporation, IBM, On Time Hire.",
+      "confidence": "High",
+      "posting_count": 34,
       "evidence_posting_ids": [
-        "demo_1",
-        "demo_2",
-        "demo_3",
-        "demo_4",
-        "demo_5"
+        "adzuna_6000049550",
+        "adzuna_5998255657",
+        "adzuna_5998766548",
+        "adzuna_5996272928",
+        "adzuna_5986416121"
       ]
     },
     {
       "dimension": "Compensation",
-      "finding": "Median annual pay is USD 152,900 (middle 50%: 141,250–166,250), disclosed in 14/16 postings (88%).",
-      "confidence": "Medium",
-      "posting_count": 14,
+      "finding": "Median annual pay is USD 100,000 (middle 50%: 60,107–184,256), disclosed in 32/34 postings (94%).",
+      "confidence": "High",
+      "posting_count": 32,
       "evidence_posting_ids": [
-        "demo_1",
-        "demo_2",
-        "demo_3",
-        "demo_4",
-        "demo_5"
+        "adzuna_6000049550",
+        "adzuna_5998255657",
+        "adzuna_5998766548",
+        "adzuna_5996272928",
+        "adzuna_5986416121"
       ]
     },
     {
       "dimension": "Skills",
-      "finding": "Most requested skills across postings: Python (56%), Kubernetes (56%), AWS (56%), Docker (50%).",
-      "confidence": "Medium",
-      "posting_count": 16,
+      "finding": "Most requested skills across postings: AI / GenAI (21%), JavaScript (9%), REST APIs (6%), LLMs (6%).",
+      "confidence": "High",
+      "posting_count": 34,
       "evidence_posting_ids": [
-        "demo_1",
-        "demo_2",
-        "demo_3",
-        "demo_4",
-        "demo_5"
+        "adzuna_6000049550",
+        "adzuna_5998255657",
+        "adzuna_5998766548",
+        "adzuna_5996272928",
+        "adzuna_5986416121"
       ]
     }
   ],
   "recommendations": {
-    "suggested_job_title": "Software Engineer (Backend)",
+    "suggested_job_title": "Engineer",
     "title_ab_variants": [
-      "Software Engineer (Backend)",
-      "Senior Software Engineer (Backend)",
-      "Software Engineer (Backend) (Python)"
+      "Engineer",
+      "Senior Engineer",
+      "Engineer (AI / GenAI)"
     ],
-    "salary_band": "USD 141,250 – 166,250/yr",
+    "salary_band": "USD 60,107 – 184,256/yr",
     "top_skills_to_lead": [
-      "Python",
-      "Kubernetes",
-      "AWS",
-      "Docker",
-      "PostgreSQL",
-      "Java"
+      "AI / GenAI",
+      "JavaScript",
+      "REST APIs",
+      "LLMs",
+      "React",
+      "TypeScript"
     ],
     "publisher_channel_tips": "Lead with transparent salary in ad copy (boosts apply rate) and split budget across broad aggregators plus specialized tech/analytics job boards."
   },
   "demand_metrics": {
-    "total_postings": 16,
-    "recent_7d_count": 11,
-    "recent_30d_count": 16,
-    "remote_share_pct": 25.0,
+    "total_postings": 34,
+    "recent_7d_count": 21,
+    "recent_30d_count": 34,
+    "remote_share_pct": 35.3,
     "top_employers": [
       {
-        "company": "Oracle",
+        "company": "Momentum Power Corporation",
+        "count": 5
+      },
+      {
+        "company": "IBM",
+        "count": 4
+      },
+      {
+        "company": "On Time Hire",
+        "count": 2
+      },
+      {
+        "company": "Coalition Technologies",
+        "count": 2
+      },
+      {
+        "company": "Obrien Engineering Inc",
         "count": 1
       },
       {
-        "company": "Dell Technologies",
-        "count": 1
-      },
-      {
-        "company": "Indeed",
-        "count": 1
-      },
-      {
-        "company": "Tesla",
-        "count": 1
-      },
-      {
-        "company": "Atlassian",
-        "count": 1
-      },
-      {
-        "company": "Visa",
+        "company": "Caturus Management Services, LLC",
         "count": 1
       }
     ]
@@ -99,89 +99,69 @@
   "compensation_metrics": {
     "target_currency": "USD",
     "period": "annual",
-    "disclosed_count": 14,
-    "disclosed_share_pct": 87.5,
-    "min_salary": 130000.0,
-    "p25_salary": 141250.0,
-    "median_salary": 152900.0,
-    "p75_salary": 166250.0,
-    "max_salary": 177500.0
+    "disclosed_count": 32,
+    "disclosed_share_pct": 94.1,
+    "min_salary": 27500.0,
+    "p25_salary": 60107.0,
+    "median_salary": 100000.0,
+    "p75_salary": 184256.0,
+    "max_salary": 275000.0
   },
   "top_skills": [
     {
-      "skill": "Python",
-      "count": 9,
-      "share_pct": 56.2
-    },
-    {
-      "skill": "Kubernetes",
-      "count": 9,
-      "share_pct": 56.2
-    },
-    {
-      "skill": "AWS",
-      "count": 9,
-      "share_pct": 56.2
-    },
-    {
-      "skill": "Docker",
-      "count": 8,
-      "share_pct": 50.0
-    },
-    {
-      "skill": "PostgreSQL",
-      "count": 8,
-      "share_pct": 50.0
-    },
-    {
-      "skill": "Java",
-      "count": 5,
-      "share_pct": 31.2
-    },
-    {
-      "skill": "Go",
-      "count": 5,
-      "share_pct": 31.2
-    },
-    {
-      "skill": "React",
-      "count": 5,
-      "share_pct": 31.2
-    },
-    {
-      "skill": "TypeScript",
-      "count": 5,
-      "share_pct": 31.2
-    },
-    {
-      "skill": "CI/CD",
-      "count": 4,
-      "share_pct": 25.0
-    },
-    {
-      "skill": "REST APIs",
-      "count": 3,
-      "share_pct": 18.8
-    },
-    {
-      "skill": "Node.js",
-      "count": 3,
-      "share_pct": 18.8
+      "skill": "AI / GenAI",
+      "count": 7,
+      "share_pct": 20.6
     },
     {
       "skill": "JavaScript",
       "count": 3,
-      "share_pct": 18.8
+      "share_pct": 8.8
     },
     {
-      "skill": "SQL",
-      "count": 3,
-      "share_pct": 18.8
-    },
-    {
-      "skill": "GraphQL",
+      "skill": "REST APIs",
       "count": 2,
-      "share_pct": 12.5
+      "share_pct": 5.9
+    },
+    {
+      "skill": "LLMs",
+      "count": 2,
+      "share_pct": 5.9
+    },
+    {
+      "skill": "React",
+      "count": 2,
+      "share_pct": 5.9
+    },
+    {
+      "skill": "TypeScript",
+      "count": 1,
+      "share_pct": 2.9
+    },
+    {
+      "skill": "AWS",
+      "count": 1,
+      "share_pct": 2.9
+    },
+    {
+      "skill": "MySQL",
+      "count": 1,
+      "share_pct": 2.9
+    },
+    {
+      "skill": "PostgreSQL",
+      "count": 1,
+      "share_pct": 2.9
+    },
+    {
+      "skill": "Machine Learning",
+      "count": 1,
+      "share_pct": 2.9
+    },
+    {
+      "skill": "Docker",
+      "count": 1,
+      "share_pct": 2.9
     }
   ],
   "run_notes": {
@@ -191,18 +171,20 @@
       "What seniority level (Junior, Mid, Senior) and work mode (Remote, Hybrid, On-site) do you prefer?"
     ],
     "answers_given": {
-      "What specific specialization of 'Engineer' are you hiring for (e.g., Software, Civil, Mechanical, or Data)?": "Software Engineer (Backend)",
-      "Are you targeting a specific city in Texas (e.g., Austin, Dallas) or the entire region/remote?": "Austin, TX",
-      "What seniority level (Junior, Mid, Senior) and work mode (Remote, Hybrid, On-site) do you prefer?": "Mid to Senior, Hybrid or Remote"
+      "What specific specialization of 'Engineer' are you hiring for (e.g., Software, Civil, Mechanical, or Data)?": "AI Engineer",
+      "Are you targeting a specific city in Texas (e.g., Austin, Dallas) or the entire region/remote?": "Remote",
+      "What seniority level (Junior, Mid, Senior) and work mode (Remote, Hybrid, On-site) do you prefer?": "Junior"
     },
-    "postings_fetched_raw": 32,
-    "postings_analysed": 16,
+    "postings_fetched_raw": 42,
+    "postings_analysed": 34,
     "search_retries_used": 0,
     "sources_used": [
-      "Adzuna (Demo)"
+      "Adzuna",
+      "Remotive"
     ],
     "assumptions": [
-      "Salaries normalized to annual USD (hourly x2080, monthly x12)."
+      "Salaries normalized to annual USD (hourly x2080, monthly x12).",
+      "Tool-calling model fallback triggered: 'RunnableRetry' object has no attribute 'bind_tools'"
     ],
     "confidence_thresholds": "High: >=20 postings; Medium: 8-19 postings; Low: <8 postings (compensation insights capped at Medium if <5 postings disclose pay)."
   }

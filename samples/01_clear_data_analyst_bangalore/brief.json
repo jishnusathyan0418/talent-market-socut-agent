@@ -1,48 +1,48 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "generated_at": "2026-12-13 15:44 UTC",
-  "summary": "The Bangalore market for Data Analyst shows 16 active deduplicated postings, led by employers including Flipkart, Swiggy, Razorpay. Demand centers on SQL (88%), Python (81%), Excel (44%), Tableau (38%), with 6% offering remote flexibility.",
+  "generated_at": "2026-12-14 15:32 UTC",
+  "summary": "The Bangalore market for Data Analyst shows 41 active deduplicated postings, led by employers including Eurofins GSC IT DC, Smiths Detection, Target. Demand centers on AI / GenAI (15%), SQL (7%), JavaScript (7%), Power BI (5%), with 29% offering remote flexibility.",
   "hiring_outlook": "Competitive",
-  "outlook_reason": "Moderate demand (16 postings) with concentrated skill requirements.",
+  "outlook_reason": "41 active postings across multiple employers indicate strong competition for talent.",
   "insights": [
     {
       "dimension": "Demand & Volume",
-      "finding": "Analysed 16 unique postings (8 posted in the last 7 days); top hiring employers include Flipkart, Swiggy, Razorpay.",
-      "confidence": "Medium",
-      "posting_count": 16,
+      "finding": "Analysed 41 unique postings (15 posted in the last 7 days); top hiring employers include Eurofins GSC IT DC, Smiths Detection, Target.",
+      "confidence": "High",
+      "posting_count": 41,
       "evidence_posting_ids": [
-        "demo_1",
-        "demo_2",
-        "demo_3",
-        "demo_4",
-        "demo_5"
+        "adzuna_5969568911",
+        "adzuna_5983734064",
+        "adzuna_5989783492",
+        "adzuna_5987239980",
+        "adzuna_5972370915"
       ]
     },
     {
       "dimension": "Compensation",
-      "finding": "Median annual pay is INR 1,375,000 (middle 50%: 1,175,000–1,612,500), disclosed in 13/16 postings (81%).",
-      "confidence": "Medium",
-      "posting_count": 13,
+      "finding": "Median annual pay is INR 2,769,492 (middle 50%: 2,364,831–9,576,271), disclosed in 12/41 postings (29%).",
+      "confidence": "High",
+      "posting_count": 12,
       "evidence_posting_ids": [
-        "demo_1",
-        "demo_2",
-        "demo_3",
-        "demo_4",
-        "demo_5"
+        "adzuna_5969568911",
+        "adzuna_5983734064",
+        "adzuna_5989783492",
+        "adzuna_5987239980",
+        "adzuna_5972370915"
       ]
     },
     {
       "dimension": "Skills",
-      "finding": "Most requested skills across postings: SQL (88%), Python (81%), Excel (44%), Tableau (38%).",
-      "confidence": "Medium",
-      "posting_count": 16,
+      "finding": "Most requested skills across postings: AI / GenAI (15%), SQL (7%), JavaScript (7%), Power BI (5%).",
+      "confidence": "High",
+      "posting_count": 41,
       "evidence_posting_ids": [
-        "demo_1",
-        "demo_2",
-        "demo_3",
-        "demo_4",
-        "demo_5"
+        "adzuna_5969568911",
+        "adzuna_5983734064",
+        "adzuna_5989783492",
+        "adzuna_5987239980",
+        "adzuna_5972370915"
       ]
     }
   ],
@@ -51,47 +51,47 @@
     "title_ab_variants": [
       "Data Analyst",
       "Senior Data Analyst",
-      "Data Analyst (SQL)"
+      "Data Analyst (AI / GenAI)"
     ],
-    "salary_band": "INR 1,175,000 – 1,612,500/yr",
+    "salary_band": "INR 2,364,831 – 9,576,271/yr",
     "top_skills_to_lead": [
+      "AI / GenAI",
       "SQL",
-      "Python",
-      "Excel",
-      "Tableau",
-      "A/B Testing",
-      "Power BI"
+      "JavaScript",
+      "Power BI",
+      "REST APIs",
+      "React"
     ],
     "publisher_channel_tips": "Lead with transparent salary in ad copy (boosts apply rate) and split budget across broad aggregators plus specialized tech/analytics job boards."
   },
   "demand_metrics": {
-    "total_postings": 16,
-    "recent_7d_count": 8,
-    "recent_30d_count": 16,
-    "remote_share_pct": 6.2,
+    "total_postings": 41,
+    "recent_7d_count": 15,
+    "recent_30d_count": 41,
+    "remote_share_pct": 29.3,
     "top_employers": [
       {
-        "company": "Flipkart",
+        "company": "Eurofins GSC IT DC",
+        "count": 2
+      },
+      {
+        "company": "Smiths Detection",
+        "count": 2
+      },
+      {
+        "company": "Target",
+        "count": 2
+      },
+      {
+        "company": "Coalition Technologies",
+        "count": 2
+      },
+      {
+        "company": "India’s first online school",
         "count": 1
       },
       {
-        "company": "Swiggy",
-        "count": 1
-      },
-      {
-        "company": "Razorpay",
-        "count": 1
-      },
-      {
-        "company": "Meesho",
-        "count": 1
-      },
-      {
-        "company": "PhonePe",
-        "count": 1
-      },
-      {
-        "company": "CRED",
+        "company": "ascendion",
         "count": 1
       }
     ]
@@ -99,102 +99,104 @@
   "compensation_metrics": {
     "target_currency": "INR",
     "period": "annual",
-    "disclosed_count": 13,
-    "disclosed_share_pct": 81.2,
-    "min_salary": 1075000.0,
-    "p25_salary": 1175000.0,
-    "median_salary": 1375000.0,
-    "p75_salary": 1612500.0,
-    "max_salary": 2100000.0
+    "disclosed_count": 12,
+    "disclosed_share_pct": 29.3,
+    "min_salary": 1450000.0,
+    "p25_salary": 2364831.0,
+    "median_salary": 2769492.0,
+    "p75_salary": 9576271.0,
+    "max_salary": 17161017.0
   },
   "top_skills": [
     {
-      "skill": "SQL",
-      "count": 14,
-      "share_pct": 87.5
-    },
-    {
-      "skill": "Python",
-      "count": 13,
-      "share_pct": 81.2
-    },
-    {
-      "skill": "Excel",
-      "count": 7,
-      "share_pct": 43.8
-    },
-    {
-      "skill": "Tableau",
+      "skill": "AI / GenAI",
       "count": 6,
-      "share_pct": 37.5
+      "share_pct": 14.6
     },
     {
-      "skill": "A/B Testing",
-      "count": 4,
-      "share_pct": 25.0
+      "skill": "SQL",
+      "count": 3,
+      "share_pct": 7.3
+    },
+    {
+      "skill": "JavaScript",
+      "count": 3,
+      "share_pct": 7.3
     },
     {
       "skill": "Power BI",
-      "count": 4,
-      "share_pct": 25.0
-    },
-    {
-      "skill": "PostgreSQL",
-      "count": 4,
-      "share_pct": 25.0
-    },
-    {
-      "skill": "Statistics",
-      "count": 3,
-      "share_pct": 18.8
-    },
-    {
-      "skill": "BigQuery",
-      "count": 3,
-      "share_pct": 18.8
-    },
-    {
-      "skill": "Looker",
-      "count": 3,
-      "share_pct": 18.8
-    },
-    {
-      "skill": "ETL",
-      "count": 3,
-      "share_pct": 18.8
-    },
-    {
-      "skill": "Pandas",
       "count": 2,
-      "share_pct": 12.5
+      "share_pct": 4.9
+    },
+    {
+      "skill": "REST APIs",
+      "count": 2,
+      "share_pct": 4.9
+    },
+    {
+      "skill": "React",
+      "count": 2,
+      "share_pct": 4.9
+    },
+    {
+      "skill": "LLMs",
+      "count": 2,
+      "share_pct": 4.9
+    },
+    {
+      "skill": "Python",
+      "count": 1,
+      "share_pct": 2.4
     },
     {
       "skill": "Apache Spark",
-      "count": 2,
-      "share_pct": 12.5
+      "count": 1,
+      "share_pct": 2.4
     },
     {
-      "skill": "Apache Airflow",
-      "count": 2,
-      "share_pct": 12.5
+      "skill": "TypeScript",
+      "count": 1,
+      "share_pct": 2.4
     },
     {
-      "skill": "Snowflake",
-      "count": 2,
-      "share_pct": 12.5
+      "skill": "AWS",
+      "count": 1,
+      "share_pct": 2.4
+    },
+    {
+      "skill": "Machine Learning",
+      "count": 1,
+      "share_pct": 2.4
+    },
+    {
+      "skill": "PostgreSQL",
+      "count": 1,
+      "share_pct": 2.4
+    },
+    {
+      "skill": "MySQL",
+      "count": 1,
+      "share_pct": 2.4
+    },
+    {
+      "skill": "Docker",
+      "count": 1,
+      "share_pct": 2.4
     }
   ],
   "run_notes": {
     "questions_asked": [],
     "answers_given": {},
-    "postings_fetched_raw": 32,
-    "postings_analysed": 16,
+    "postings_fetched_raw": 42,
+    "postings_analysed": 41,
     "search_retries_used": 0,
     "sources_used": [
-      "Adzuna (Demo)"
+      "Adzuna",
+      "Remotive"
     ],
     "assumptions": [
-      "Salaries normalized to annual INR (hourly x2080, monthly x12)."
+      "Salaries normalized to annual INR (hourly x2080, monthly x12).",
+      "Tool-calling model fallback triggered: 'RunnableRetry' object has no attribute 'bind_tools'"
     ],
     "confidence_thresholds": "High: >=20 postings; Medium: 8-19 postings; Low: <8 postings (compensation insights capped at Medium if <5 postings disclose pay)."
   }

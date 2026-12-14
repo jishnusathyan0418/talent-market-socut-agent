@@ -1,0 +1,8 @@
+[
+  "intake_request: parsed role='Data Analyst', location='Bangalore', currency='INR'",
+  "assess_clarity: is_clear=True (Role and location are specific enough to search.)",
+  "plan_search: variants=['Data Analyst'], location='Bangalore'",
+  "fetch_postings: fetched 42 new, total unique=41",
+  "merge_and_compute: postings=41, disclosed_pay=12, top_skills=15",
+  "write_brief: completed brief with outlook='Competitive'"
+]
